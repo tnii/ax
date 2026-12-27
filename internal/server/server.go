@@ -441,6 +441,8 @@ func substrateError(err error, msg string) error {
 	switch {
 	case errors.Is(err, controller.ErrActorNotFound):
 		code = codes.FailedPrecondition
+	case status.Code(err) == codes.ResourceExhausted:
+		code = codes.ResourceExhausted
 	case substrate.IsTransientError(err):
 		code = codes.Unavailable
 	}
